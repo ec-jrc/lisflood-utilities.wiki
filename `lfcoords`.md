@@ -4,7 +4,7 @@ First, it uses the original coordinates and catchment area to find the most accu
 
 Second, it finds the pixel in the low-resolution grid (LISFLOOD static maps) that better matches the catchment shape derived in the previous step. As a result, for each point we obtain a new value of coordinates and area, and a new shapefile of the catchment polygon in low-resolution.
 
-### Inputs
+## Inputs
 
 The tool requires 5 inputs:
 
@@ -24,7 +24,7 @@ ID,area,lat,lon
 
 All maps can be provided either in TIFF or NetCDF format.
 
-### Outputs
+## Outputs
 
 The main output is a new **CSV file** saved in the same directory as the input CSV file and named similarly, but with a suffix indicating the resolution of the LISFLOOD grid. For instance, in the configuration file above the input CSV file is named _stations.csv_ and the resolution of the LISFLOOD grid is 3 arcmin, so the output CSV files will be named _stations_3min.csv_. The CSV contains 6 new columns defining the coordinates and catchment area in both the high-resolution (`3sec` in the example) and low-resolution grids (`3min` in the example). Example:
 
@@ -37,9 +37,29 @@ ID,area,area_3min,area_3sec,lat,lat_3min,lat_3sec,lon,lon_3min,lon_3sec
 
 Besides, the tool creates **shapefiles** of the catchment polygons derived for both the high and low resolution grids. The shapefiles are saved in two subdirectories inside the `output_folder` directory defined in the configuration file. In each of these subdirectories, there will be one file for each station.
 
-### Usage
+## Configuration file
 
-#### In the command prompt
+The configuration file defines the input files, the folder where the resulting shapefiles will be saved, and some thresholds used in the process. A template of the configuration file can be found [here](./src/lisfloodutilities/lfcoords/config.yml). Below you find an example:
+
+```yml
+input:
+    stations: points.csv # ID, lat, lon, area
+    ldd_fine: ldd_MERIT.tif
+    upstream_fine: uparea_MERIT.tif # km2
+    ldd_coarse: ldd_LISFLOOD.tif
+    upstream_coarse: uparea_LISFLOOD.nc # m2
+            
+output_folder: ./shapefiles/
+
+conditions:
+    min_area: 25 # km2
+    abs_error: 50 # km2
+    pct_error: 1 # %
+```
+
+## Usage
+
+### In the command prompt
 
 The tool can be executed from the command prompt by indicating a configuration file.
 
@@ -60,38 +80,19 @@ options:
                           path to the YML configuration file
 ```
 
-**Example**
+#### Example
 
 ```bash
 lfcoords --config-file config.yml
 ```
 
-##### Configuration file
 
-The configuration file defines the input files, the folder where the resulting shapefiles will be saved, and some thresholds used in the process. A template of the configuration file can be found [here](./src/lisfloodutilities/lfcoords/config.yml). Below you find an example:
 
-```yml
-input:
-    stations: points.csv # ID, lat, lon, area
-    ldd_fine: ldd_MERIT.tif
-    upstream_fine: uparea_MERIT.tif # km2
-    ldd_coarse: ldd_LISFLOOD.tif
-    upstream_coarse: uparea_LISFLOOD.nc # m2
-            
-output_folder: ./shapefiles/
-
-conditions:
-    min_area: 25 # km2
-    abs_error: 50 # km2
-    pct_error: 1 # %
-```
-
-#### In a Python script
+### In a Python script
 
 The functions that compose the `lfcoords` tool can be imported in a Python script to be able to save in memory the output of the two steps that compose the tool:
 
 ```Python
-# import function
 from lisfloodutilities.lfcoords import Config
 from lisfloodutilities.lfcoords.finer_grid import coordinates_fine
 from lisfloodutilities.lfcoords.coarser_grid import coordinates_coarse
