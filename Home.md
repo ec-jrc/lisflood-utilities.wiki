@@ -9,7 +9,7 @@ Here's a list of utilities you can find in lisflood-utilities package.
 * __[compare](#compare)__ is a package containing a set of simple Python classes that helps to compare 
 NetCDF, PCRaster and TSS files.
 
-* __[cutmaps](#cutmaps)__ is a tool to cut NetCDF files in order to reduce size, using either
+* __[`cutmaps`](https://github.com/ec-jrc/lisflood-utilities/wiki/cutmaps)__ is a tool to cut NetCDF files in order to reduce size, using either
 
 * __[gridding](#gridding)__ is a tool to interpolate meteo variables observations stored in text files containing (lon, lat, value) into grids.
 
@@ -17,7 +17,7 @@ NetCDF, PCRaster and TSS files.
 
 * __[nc2pcr](#nc2pcr)__ is a tool to convert a NetCDF file into PCRaster maps.
 
-* __[ncextract](#ncextract)__ is a tool to extract values from NetCDF4 (or GRIB) file(s) at specific coordinates.
+* __[`ncextract`](https://github.com/ec-jrc/lisflood-utilities/wiki/ncextract)__ is a tool to extract values from NetCDF4 (or GRIB) file(s) at specific coordinates.
 
 * __[pcr2nc](#pcr2nc)__ is a tool to convert PCRaster maps to NetCDF4 files.
   
