@@ -26,7 +26,7 @@ All maps can be provided either in TIFF or NetCDF format.
 
 ## Outputs
 
-The main output is a new **CSV file** saved in the same directory as the input CSV file and named similarly, but with a suffix indicating the resolution of the LISFLOOD grid. For instance, in the configuration file above the input CSV file is named _stations.csv_ and the resolution of the LISFLOOD grid is 3 arcmin, so the output CSV files will be named _stations_3min.csv_. The CSV contains 6 new columns defining the coordinates and catchment area in both the high-resolution (`3sec` in the example) and low-resolution grids (`3min` in the example). Example:
+The main output is a new **CSV file** saved in the same directory as the input CSV file and named similarly, but with a suffix indicating the resolution of the LISFLOOD grid. For instance, in the configuration file below, the input CSV file is named _points.csv_ and the resolution of the LISFLOOD grid is 3 arcmin, so the output CSV files will be named _points_3min.csv_. The CSV contains 6 new columns defining the coordinates and catchment area in both the high-resolution (`3sec` in the example) and low-resolution grids (`3min` in the example). Example:
 
 ```csv
 ID,area,area_3min,area_3sec,lat,lat_3min,lat_3sec,lon,lon_3min,lon_3sec
@@ -35,7 +35,7 @@ ID,area,area_3min,area_3sec,lat,lat_3min,lat_3sec,lon,lon_3min,lon_3sec
 439,37687,37540,37605,48.88,48.925,48.879583,12.747,12.675,12.74625
 ```
 
-Besides, the tool creates **shapefiles** of the catchment polygons derived for both the high and low resolution grids. The shapefiles are saved in two subdirectories inside the `output_folder` directory defined in the configuration file. In each of these subdirectories, there will be one file for each station.
+Besides, the tool creates **shapefiles** of the catchment polygons derived for both the high and low resolution grids. The shapefiles are saved in two subdirectories inside the `output_folder` directory defined in the configuration file. In each of these subdirectories, there will be one file for each point.
 
 ## Configuration file
 
@@ -52,7 +52,7 @@ input:
 output_folder: ./shapefiles/
 
 conditions:
-    min_area: 25 # km2
+    min_area: 200 # km2
     abs_error: 50 # km2
     pct_error: 1 # %
 ```
@@ -80,19 +80,18 @@ options:
                           path to the YML configuration file
 ```
 
-#### Example
+**Example**
 
 ```bash
 lfcoords --config-file config.yml
 ```
 
-
-
 ### In a Python script
 
-The functions that compose the `lfcoords` tool can be imported in a Python script to be able to save in memory the output of the two steps that compose the tool:
+The functions that compose the `lfcoords` tool can be imported in a Python script to be able to save in memory the output of the two steps in the procedure:
 
 ```Python
+# import functions
 from lisfloodutilities.lfcoords import Config
 from lisfloodutilities.lfcoords.finer_grid import coordinates_fine
 from lisfloodutilities.lfcoords.coarser_grid import coordinates_coarse
