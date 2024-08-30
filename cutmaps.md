@@ -31,7 +31,7 @@ There are additional, optional arguments
 
 #### Examples 
 
-**Using a mask**
+##### Using a mask
 
 The following command will cut all NetCDF files inside a specific folder (argument `-f`) using a mask (argument `-m`). The mask is a boolean map (1 only in the area of interes) that `cutmaps` uses to create a bounding box. The resulting files will be written in the current folder (argument `-o`). 
 
@@ -39,7 +39,7 @@ The following command will cut all NetCDF files inside a specific folder (argume
 cutmaps -m /workarea/Madeira/maps/MaskMap/Bacia_madeira.nc -f /workarea/Madeira/lai/ -o ./
 ```
 
-**Using indices**
+##### Using indices
 
 The following command cuts all the maps in an input folder (argument `-f`) using a bounding box defined by matrix indices (argument `-i`). Knowing your area of interest from your NetCDF files, you can determine indices of the array and pass them in the form `-i imin imax jmin jmax` (integer numbers).
 
@@ -47,7 +47,7 @@ The following command cuts all the maps in an input folder (argument `-f`) using
 cutmaps -i "150 350 80 180" -f /workarea/Madeira/lai/ -o ./
 ```
 
-**Using coordinates**
+##### Using coordinates
 
 The following command cuts all the maps in an input directory containing several folders (argument `-S`) using a bounding box defined by coordinates (argument `-c`). The argument `-W` allows to overwrite pre-existing files in the output directory (argument `-o`):
 
@@ -55,7 +55,7 @@ The following command cuts all the maps in an input directory containing several
 cutmaps -S /home/projects/lisflood-eu -c "4078546.12 4463723.85 811206.57 1587655.50" -o /Work/Tunisia/cutmaps -W
 ```
 
-**Using station coordinates and a local drain direction map**
+##### Using station coordinates and a local drain direction map
 
 The TXT file with stations must have a specific format as in the example below. Each row represents a stations, and it contains three columns separated by tabs that indicated the X and Y coordinates (or lon and lat) and the ID of the station.
 
