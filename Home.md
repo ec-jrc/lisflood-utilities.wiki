@@ -10,7 +10,6 @@ Here's a list of the tools you can find in `lisflood-utilities` package.
 NetCDF, PCRaster and TSS files.
 
 * __[`cutmaps`](https://github.com/ec-jrc/lisflood-utilities/wiki/cutmaps)__ is a tool to cut NetCDF files in order to reduce size. There are several options to define the extent, either as a bounding box or a catchment.
->>>>>>> 8401b87599f55cfe1f4ed3bd989f04bf214fd110
 
 * __[`gridding`](https://github.com/ec-jrc/lisflood-utilities/wiki/gridding)__ is a tool to interpolate meteo variables observations stored in text files containing (lon, lat, value) into grids.
 
