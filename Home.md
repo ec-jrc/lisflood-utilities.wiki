@@ -1,6 +1,6 @@
 Lisflood Utilities is a set of tools to help LISFLOOD users (or any users of PCRaster/NetCDF files)
 to execute some mundane tasks that are necessary to operate lisflood.
-Here's a list of utilities you can find in lisflood-utilities package.
+Here's a list of the tools you can find in `lisflood-utilities` package.
 
 * __[`catchstats`](https://github.com/ec-jrc/lisflood-utilities/wiki/catchstats)__ calculates catchment statistics (mean, sum, std, min, max...) from NetCDF4 files given masks created with [`cutmaps`](#cutmaps:-a-NetCDF-files-cookie-cutter).
 
@@ -9,7 +9,8 @@ Here's a list of utilities you can find in lisflood-utilities package.
 * __[`compare`](https://github.com/ec-jrc/lisflood-utilities/wiki/compare)__ is a package containing a set of simple Python classes that helps to compare 
 NetCDF, PCRaster and TSS files.
 
-* __[`cutmaps`](https://github.com/ec-jrc/lisflood-utilities/wiki/lfcoords/cutmaps)__ is a tool to cut NetCDF files in order to reduce size, using either
+* __[`cutmaps`](https://github.com/ec-jrc/lisflood-utilities/wiki/cutmaps)__ is a tool to cut NetCDF files in order to reduce size. There are several options to define the extent, either as a bounding box or a catchment.
+>>>>>>> 8401b87599f55cfe1f4ed3bd989f04bf214fd110
 
 * __[`gridding`](https://github.com/ec-jrc/lisflood-utilities/wiki/gridding)__ is a tool to interpolate meteo variables observations stored in text files containing (lon, lat, value) into grids.
 
