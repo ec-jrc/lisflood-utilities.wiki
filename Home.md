@@ -4,28 +4,26 @@ Here's a list of utilities you can find in lisflood-utilities package.
 
 * __[`catchstats`](https://github.com/ec-jrc/lisflood-utilities/wiki/catchstats)__ calculates catchment statistics (mean, sum, std, min, max...) from NetCDF4 files given masks created with [`cutmaps`](#cutmaps:-a-NetCDF-files-cookie-cutter).
 
-* __[cddmap](#cddmap)__ is a tool to generate correlation decay distance (CDD) maps starting from station timeseries
+* __[`cddmap`](https://github.com/ec-jrc/lisflood-utilities/wiki/cddmap)__ is a tool to generate correlation decay distance (CDD) maps starting from station timeseries
 
-* __[compare](#compare)__ is a package containing a set of simple Python classes that helps to compare 
+* __[`compare`](https://github.com/ec-jrc/lisflood-utilities/wiki/compare)__ is a package containing a set of simple Python classes that helps to compare 
 NetCDF, PCRaster and TSS files.
 
-* __[cutmaps](#cutmaps)__ is a tool to cut NetCDF files in order to reduce size, using either
+* __[`cutmaps`](https://github.com/ec-jrc/lisflood-utilities/wiki/lfcoords/cutmaps)__ is a tool to cut NetCDF files in order to reduce size, using either
 
-* __[gridding](#gridding)__ is a tool to interpolate meteo variables observations stored in text files containing (lon, lat, value) into grids.
+* __[`gridding`](https://github.com/ec-jrc/lisflood-utilities/wiki/gridding)__ is a tool to interpolate meteo variables observations stored in text files containing (lon, lat, value) into grids.
 
 * __[`lfcoords`](https://github.com/ec-jrc/lisflood-utilities/wiki/lfcoords)__ is a tool that finds the appropriate coordinates in the LISFLOOD river network for any point (gauging station, dam...).
 
-* __[nc2pcr](#nc2pcr)__ is a tool to convert a NetCDF file into PCRaster maps.
+* __[`nc2pcr`](https://github.com/ec-jrc/lisflood-utilities/wiki/nc2pcr)__ is a tool to convert a NetCDF file into PCRaster maps.
 
-* __[ncextract](#ncextract)__ is a tool to extract values from NetCDF4 (or GRIB) file(s) at specific coordinates.
+* __[`ncextract`](https://github.com/ec-jrc/lisflood-utilities/wiki/ncextract)__ is a tool to extract values from NetCDF4 (or GRIB) file(s) at specific coordinates.
 
-* __[pcr2nc](#pcr2nc)__ is a tool to convert PCRaster maps to NetCDF4 files.
+* __[`pcr2nc`](https://github.com/ec-jrc/lisflood-utilities/wiki/pcr2nc)__ is a tool to convert PCRaster maps to NetCDF4 files.
   
-> **Note**: PCRaster must be installed in the Conda environment.
+* __[`thresholds`](https://github.com/ec-jrc/lisflood-utilities/wiki/thresholds)__ is a tool to compute the discharge return period thresholds from NetCDF4 file containing a discharge time series.
 
-* __[thresholds](#thresholds)__ is a tool to compute the discharge return period thresholds from NetCDF4 file containing a discharge time series.
-
-* __[water-demand-historic](#water-demand-historic)__ is a package allowing to generate sectoral (domestic, livestock, industry, and thermoelectric) water demand maps with monthly to yearly temporal steps for a range of past years, at the users’ defined spatial resolution and geographical extent. These maps are required by the LISFLOOD OS [water use module](https://ec-jrc.github.io/lisflood-model/2_18_stdLISFLOOD_water-use)
+* __[`water-demand-historic`](https://github.com/ec-jrc/lisflood-utilities/wiki/water-demand-historic)__ is a package allowing to generate sectoral (domestic, livestock, industry, and thermoelectric) water demand maps with monthly to yearly temporal steps for a range of past years, at the users’ defined spatial resolution and geographical extent. These maps are required by the LISFLOOD OS [water use module](https://ec-jrc.github.io/lisflood-model/2_18_stdLISFLOOD_water-use).
 
 * __[waterregions](#waterregions)__ is a package containing two scripts that allow to create and verify a water regions map, respectively.
 
