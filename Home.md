@@ -25,11 +25,11 @@ NetCDF, PCRaster and TSS files.
 
 * __[`water-demand-historic`](https://github.com/ec-jrc/lisflood-utilities/wiki/water-demand-historic)__ is a package allowing to generate sectoral (domestic, livestock, industry, and thermoelectric) water demand maps with monthly to yearly temporal steps for a range of past years, at the users’ defined spatial resolution and geographical extent. These maps are required by the LISFLOOD OS [water use module](https://ec-jrc.github.io/lisflood-model/2_18_stdLISFLOOD_water-use).
 
-* __[waterregions](#waterregions)__ is a package containing two scripts that allow to create and verify a water regions map, respectively.
+* __[`waterregions`](https://github.com/ec-jrc/lisflood-utilities/wiki/waterregions)__ is a package containing two scripts that allow to create and verify a water regions map, respectively.
 
 The package contains convenient classes for reading/writing:
 
-* PCRasterMap
-* PCRasterReader
-* NetCDFMap
-* NetCDFWriter
+* `PCRasterMap`
+* `PCRasterReader`
+* `NetCDFMap`
+* `NetCDFWriter`
