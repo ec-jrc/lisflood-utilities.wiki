@@ -4,6 +4,8 @@ First, it uses the original coordinates and catchment area to find the most accu
 
 Second, it finds the pixel in the low-resolution grid (LISFLOOD static maps) that better matches the catchment shape derived in the previous step. As a result, for each point we obtain a new value of coordinates and area, and a new shapefile of the catchment polygon in low-resolution.
 
+Reservoirs in LISFLOOD need to be located one pixel downstream of their actual location. This is because LISFLOOD reads the reservoir inflow from one pixel upstream of the location defined in the reservoir static map, and releases the outflow at the reservoir pixel. The tool includes a flag (`-r`) to specify that the input points are reservoirs; if that is the case, the output coordinates refer to one pixel downstream, i.e., they can be directly used in LISFLOOD.
+
 ## Inputs
 
 The tool requires 5 inputs:
@@ -64,7 +66,7 @@ conditions:
 The tool can be executed from the command prompt by indicating a configuration file.
 
 ```text
-usage: lfcoords.py [-h] -c CONFIG_FILE
+usage: lfcoords.py [-h] -c CONFIG_FILE -r
 
 Correct the coordinates of a set of stations to match the river network in the
 LISFLOOD static map.
@@ -78,12 +80,22 @@ options:
                           show this help message and exit
   -c CONFIG_FILE, --config-file CONFIG FILE
                           path to the YML configuration file
+  -r, --reservoirs
+                          the input points are reservoirs
 ```
 
-**Example**
+**Examples**
+
+The tool can be executed from the command prompt by indicating a configuration file:
 
 ```bash
 lfcoords --config-file config.yml
+```
+
+If the input points are reservoirs, you can use the flag `-r` (or `--reservoirs`) to get the coordinates one pixel downstream of the original result:
+
+```bash
+lfcoords --config-file config.yml -r
 ```
 
 ### In a Python script
@@ -103,5 +115,5 @@ cfg = Config(CONFIG_FILE)
 points_HR = coordinates_fine(cfg, save=False)
 
 # find coordinates in LISFLOOD
-points_LF = coordinates_coarse(cfg, points_HR, save=False)
+points_LF = coordinates_coarse(cfg, points_HR, reservoirs=False, save=False)
 ```
