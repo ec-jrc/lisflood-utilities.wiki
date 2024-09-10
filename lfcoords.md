@@ -28,16 +28,26 @@ All maps can be provided either in TIFF or NetCDF format.
 
 ## Outputs
 
-The main output is a new **CSV file** saved in the same directory as the input CSV file and named similarly, but with a suffix indicating the resolution of the LISFLOOD grid. For instance, in the configuration file below, the input CSV file is named _points.csv_ and the resolution of the LISFLOOD grid is 3 arcmin, so the output CSV files will be named _points_3min.csv_. The CSV contains 6 new columns defining the coordinates and catchment area in both the high-resolution (`3sec` in the example) and low-resolution grids (`3min` in the example). Example:
+The tool saves the outputs in the folder specified in the configuration file (`output_folder`). Within this folder, it will create a series of shapefiles:
 
-```csv
-ID,area,area_3min,area_3sec,lat,lat_3min,lat_3sec,lon,lon_3min,lon_3sec
-429,35399,35216,35344,49.018,49.025,49.022083,12.144,12.125,12.14375
-436,26448,26334,26394,48.947,48.925,48.94625,12.015,12.025,12.014583
-439,37687,37540,37605,48.88,48.925,48.879583,12.747,12.675,12.74625
-```
+* Intermediate results:
+    * A point shapefile with the original location of the points. In the example, it will be named *stations.shp*.
+    * A point shapefile with the updated location of the points in the finer grid. In the example, it will be named *stations_3sec.shp*.
+    * A polygon shapefile with the catchments delineated in the finer grid for each of the points. In the example, it will be named *catchments_3sec.shp*.
+   
+* Final results for the LISFLOOD grid:
+    * A point shapefile with the updated location of the points in the LISFLOOD grid. In the example, it will be named *stations_3min.shp*.
+    * A polygon shapefile with the catchment delineated in the LISFLOOD grid for each of the points. In the example, it will be named *catchments_3min.shp*.
 
-Besides, the tool creates **shapefiles** of the catchment polygons derived for both the high and low resolution grids. The shapefiles are saved in two subdirectories inside the `output_folder` directory defined in the configuration file. In each of these subdirectories, there will be one file for each point.
+The attribute table of the final point layer contains 6 new columns defining the coordinates and catchment area in both the high-resolution (`3sec` in the example) and low-resolution grids (`3min` in the example). Example:
+
+|ID |area |area_3min|area_3sec|lat   |lat_3min|lat_3sec |lon   |lon_3min|lon_3sec |
+|---|-----|---------|---------|------|--------|---------|------|--------|---------|
+|429|35399|    35216|    35344|49.018|  49.025|49.022083|12.144|12.125  |12.143750|
+|436|26448|    26334|    26394|48.947|  48.925|48.946250|12.015|12.025  |12.014583|
+|439|37687|    37540|    37605|48.880|  48.925|48.879583|12.747|12.675  |12.746250|
+
+The tool checks for conflicts in the relocation of the points both in the finer and coarser grids. If two or more points are in the same location, the tool will create another shapefile (*conflicts_3min.shp* in the example) with only the conflicting points, so that the user can fix the issue manually.
 
 ## Configuration file
 
@@ -104,16 +114,30 @@ The functions that compose the `lfcoords` tool can be imported in a Python scrip
 
 ```Python
 # import functions
-from lisfloodutilities.lfcoords import Config
+from lisfloodutilities.lfcoords import Config, read_input_files
 from lisfloodutilities.lfcoords.finer_grid import coordinates_fine
 from lisfloodutilities.lfcoords.coarser_grid import coordinates_coarse
 
 # read the configuration file
 cfg = Config(CONFIG_FILE)
 
+# read the input files
+# inputs = read_input_files(cfg)
+# or any other option to read the inputs
+
 # find coordinates in high-resolution (HR) grid
-points_HR = coordinates_fine(cfg, save=False)
+points_HR, polygons_HR = coordinates_fine(cfg,
+                                          points,
+                                          ldd_fine,
+                                          uptream_fine,
+                                          save=False)
 
 # find coordinates in LISFLOOD
-points_LF = coordinates_coarse(cfg, points_HR, reservoirs=False, save=False)
+points_LF, polygons_LF = coordinates_coarse(cfg,
+                                            points_HR,
+                                            polygons_HR,
+                                            ldd_lisflood,
+                                            upstream_lisflod,
+                                            reservoirs=False,
+                                            save=False)
 ```
