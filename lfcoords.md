@@ -51,11 +51,11 @@ The tool checks for conflicts in the relocation of the points both in the finer 
 
 ## Configuration file
 
-The configuration file defines the input files, the folder where the resulting shapefiles will be saved, and some thresholds used in the process. A template of the configuration file can be found [here](./src/lisfloodutilities/lfcoords/config.yml). Below you find an example:
+The configuration file defines the input files, the folder where the resulting shapefiles will be saved, and some thresholds used in the process. A template of the configuration file can be found [here](https://github.com/ec-jrc/lisflood-utilities/blob/lfcoords/src/lisfloodutilities/lfcoords/config.yml). Below you find an example:
 
 ```yml
 input:
-    stations: points.csv # ID, lat, lon, area
+    points: points.csv # ID, lat, lon, area
     ldd_fine: ldd_MERIT.tif
     upstream_fine: uparea_MERIT.tif # km2
     ldd_coarse: ldd_LISFLOOD.tif
