@@ -57,7 +57,7 @@ cutmaps -S /home/projects/lisflood-eu -c "4078546.12 4463723.85 811206.57 158765
 
 ##### Using station coordinates and a local drain direction map
 
-The TXT file with stations must have a specific format as in the example below. Each row represents a stations, and it contains three columns separated by tabs that indicated the X and Y coordinates (or lon and lat) and the ID of the station.
+The TXT file with stations must have a specific format as in the example below. Each row represents a station, and it contains three columns separated by tabs that indicate the X and Y coordinates (or longitude and latitude) and the ID of the station.
 
 ```text
 4297500	1572500	1
