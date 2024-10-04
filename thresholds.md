@@ -8,7 +8,9 @@ The tool takes as input a NetCDF file containing the annual maxima of the discha
 
 The output NetCDF file contains the thresholds for the 1.5, 2, 5, 10, 20, 100, 200 and 500 years return periods, together with the Gumbel parameters ($\sigma$ and $\mu$).
 
-## Usage:
+## Usage
+
+### In the command prompt
 
 ```text
 usage: thresholds [-h] [-d DISCHARGE] [-o OUTPUT]
@@ -23,3 +25,6 @@ options:
   -o OUTPUT, --output OUTPUT
                         Output thresholds file
 ```
+
+### In a Python script
+
