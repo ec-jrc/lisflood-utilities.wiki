@@ -28,3 +28,19 @@ options:
 
 ### In a Python script
 
+The function can be imported in a Python script. It takes as inputs a `xarray.Dataset` with the annual maxima, and a `numpy.ndarray` with the return periods to be computed.: one defining the input maps and the other the points of interest. The result is another `xarray.Dataset`.
+
+```Python
+import xarray as xr
+from lisfloodutilities.thresholds import compute_thresholds_gumbel
+
+# load timeseries
+# dis: xarray.Dataset
+
+# compute annual maxima
+dis_max = dis.groupby('time.year').max(dim='time').rename({'year': 'time'})
+
+# calculate return periods
+return_periods = np.array([5, 20, 100])
+thresholds = compute_thresholds_gumbel(dis_max, return_periods)
+```
