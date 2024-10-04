@@ -46,7 +46,7 @@ The following command extracts the discharge time series from EFAS simulations (
 ncextract -i ./gauging_stations.csv -d ./EFAS5/discharge/maps/ -o ./EFAS5/discharge/timeseries/results_ncextract.csv
 ```
 
-### Use programmatically
+### In a Python script
 
 The function can be imported in a Python script. It takes as inputs two `xarray.Dataset`: one defining the input maps and the other the points of interest. The result of the extraction can be another `xarray.Dataset`, or saved as a file either in CSV or NetCDF format.
 
