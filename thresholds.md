@@ -28,7 +28,7 @@ options:
 
 ### In a Python script
 
-The function can be imported in a Python script. It takes as inputs a `xarray.DataArray` with the annual maxima, and a `numpy.ndarray` with the return periods to be computed. The result is an `xarray.Dataset` with variables with the two Gumbel parameters and the values associated to the input return periods.
+The function can be imported in a Python script. It takes as inputs a `xarray.DataArray` with the annual maxima, and a `numpy.ndarray` with the return periods to be computed. The result is an `xarray.Dataset` with several variables: the two Gumbel parameters and the values associated to the input return periods.
 
 ```Python
 import xarray as xr
