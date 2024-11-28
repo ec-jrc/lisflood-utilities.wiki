@@ -41,7 +41,7 @@ options:
                           overwrite existing output files
 ```
 
-#### Example
+**Example**
 
 The following command calculates the average and total precipitation for a set of catchemtns from the dataset EMO-1. The static map _pixarea.nc_ is used to account for varying pixel area.
 
