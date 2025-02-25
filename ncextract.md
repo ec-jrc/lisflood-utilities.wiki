@@ -15,7 +15,7 @@ By default, the tool extracts the values at the closest pixel in the model with 
 
 ## Output
 
-The tool will produce one file (either NetCDF or CSV) for each of the points in the input CSV. These files contain the time series extracted from the input maps for the closest pixel.
+The tool will produce one file (in NetCDF format) for each of the points in the input CSV. These files contain the time series extracted from the input maps for the closest pixel.
 
 ## Usage
 
@@ -24,7 +24,7 @@ The tool will produce one file (either NetCDF or CSV) for each of the points in 
 The tool can be run from the command prompt by indicating the CSV file of points of interest, the directory containing the NetCDF or GRIB files, and the name of the output directory.
 
 ```text
-usage: ncextract.py [-h] -p POINTS -d DIR -o OUTPUT [-f FORMAT] [-s START] [-e END] [-i] [-l LDD]
+usage: ncextract.py [-h] -p POINTS -d DIR -o OUTPUT [-s START] [-e END] [-i] [-l LDD] [-w]
 
 Utility to extract time series of values from (multiple) NetCDF or GRIB files at specific coordinates.
 Coordinates of points of interest must be included in a CSV file with at least 3 columns with the point
@@ -38,8 +38,6 @@ options:
                         Input directory with NetCDF or GRIB files
   -o OUTPUT, --output OUTPUT
                         Output directory for time series
-  -f FORMAT, --format FORMAT
-                        Output format: 'nc' or 'csv' (default: 'nc')
   -s START, --start START
                         Start datetime (YYYY-MM-DD) (default: None)
   -e END, --end END
@@ -47,7 +45,9 @@ options:
   -i, --inflow
                         Extract the aggregation of pixels flowing into the points of interest
   -l LDD, -ldd LDD       
-                        Map of local drainage directions. Only neccesary if --inflow is flagged
+                        Map of local drainage directions. Only necessary if --inflow is flagged
+  -w, --overwrite
+                        Overwrite existing files (default: False). Only necessary if --output is provided
 ```
 
 **Example**
