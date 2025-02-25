@@ -70,9 +70,9 @@ In the snippet below, we want to extract the time series of inflow (dataset `dis
 from lisfloodutilities.ncextract import extract_timeseries
 
 # load desired input maps and points
-# dis: xarray.Dataset
-# lakes: xarray.Dataset
-# ldd: xarray.DataArray
+# dis: xarray.Dataset ('lat', 'lon', 'time')
+# lakes: xarray.Dataset ('id')
+# ldd: xarray.DataArray ('lat', 'lon')
 
 # extract the inflow time series and save in a xarray.Dataset
 inflow = extract_timeseries(dis, lakes, inflow=True, ldd=ldd, output_dir=None)
