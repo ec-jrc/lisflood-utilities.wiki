@@ -18,7 +18,7 @@ Only some statistics are currently available: mean, sum, std (standard deviation
 The output are NetCDF files (as many as catchments in the mask directory) containing the resulting statistics.
 
 ```text
-usage: catchstats.py [-h] -i INPUT -m MASK -s STATISTIC -o OUTPUT -a AREA [-W]
+usage: catchstats.py [-h] -i INPUT -m MASK -s STATISTIC -o OUTPUT -a AREA [-w]
 
 Utility to compute catchment statistics from (multiple) NetCDF files.
 The mask map is a NetCDF file with values in the area of interest and NaN elsewhere.
@@ -26,19 +26,19 @@ The area map is optional and accounts for varying pixel area with latitude.
 
 options:
   -h, --help
-                          show this help message and exit
+                          Show this help message and exit
   -i INPUT, --input INPUT
-                          directory containing the input NetCDF files
+                          Directory containing the input NetCDF files
   -m MASK, --mask MASK
-                          directory containing the mask NetCDF files
+                          Directory containing the mask NetCDF files
   -s STATISTIC, --statistic STATISTIC
-                          list of statistics to be computed. Possible values: mean, sum, std, var, min, max, median, count
+                          List of statistics to be computed. Possible values: mean, sum, std, var, min, max, median, count
   -o OUTPUT, --output OUTPUT
-                          directory where the output NetCDF files will be saved
+                          Directory where the output NetCDF files will be saved
   -a AREA, --area AREA
                           NetCDF file of pixel area used to weigh the statistics
-  -W, --overwrite
-                          overwrite existing output files
+  -w, --overwrite
+                          Overwrite existing output files. Default: False
 ```
 
 **Example**
