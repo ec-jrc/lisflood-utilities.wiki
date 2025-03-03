@@ -60,7 +60,7 @@ ncextract -p ./gauging_stations.csv -d ./EFAS5/discharge/maps/ -o ./EFAS5/discha
 
 ### In a Python script
 
-The function can be imported in a Python script. It takes as inputs two `xarray.Dataset`: one defining the input maps and the other the points of interest. The result of the extraction can be another `xarray.Dataset`, or saved as a file either in CSV or NetCDF format.
+The function can be imported in a Python script. It takes as inputs two `xarray.Dataset`: one defining the input maps and the other the points of interest. The result of the extraction can be another `xarray.Dataset`, or saved as a file in NetCDF format.
 
 **Example**
 
