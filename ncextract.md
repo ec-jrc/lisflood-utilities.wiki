@@ -47,7 +47,7 @@ options:
   -l LDD, -ldd LDD       
                         Map of local drainage directions. Only necessary if --inflow is flagged
   -w, --overwrite
-                        Overwrite existing files (default: False). Only necessary if --output is provided
+                        Overwrite existing files (default: False)
 ```
 
 **Example**
