@@ -27,6 +27,12 @@ NetCDF, PCRaster and TSS files.
 
 * __[`waterregions`](https://github.com/ec-jrc/lisflood-utilities/wiki/waterregions)__ is a package containing two scripts that allow to create and verify a water regions map, respectively.
 
+* __[`mctrivers`](https://github.com/ec-jrc/lisflood-utilities/wiki/mctrivers)__ creates a river mask for MCT diffusive river routing in LISFLOOD.
+
+* __[`rainbomb`](https://github.com/ec-jrc/lisflood-utilities/wiki/rainbomb)__ is a tool to correct rainbomb artifacts in ERA5 daily precipitation data. A rainbomb is an unrealistically high rainfall value at a single grid point that is not supported by surrounding points. This utility identifies and corrects such artifacts by comparing each grid point against its neighbours and applying threshold-based corrections. The input file must be in the standard ERA5 resolution of approximately 31 km or 0.25 arc-degrees.
+
+* __[`generate_neighbours`](https://github.com/ec-jrc/lisflood-utilities/wiki/generate_neighbours)__ is a tool to generate neighbour indices for each grid point. It is used to reduce the computation time for the rainbomb correction by pre-computing and storing the indices of neighbours for each grid point. The resulting file is used as a parameter for the rainbomb tool.
+
 * __[`twsmaps`](https://github.com/ec-jrc/lisflood-utilities/wiki/twsmaps)__ creates lakes and reservoirs extent maps in NetCDF format, needed for the output of Total Water Storage (TWS) maps in OS LISFLOOD. Each lake/reservoir polygon is rasterised on the LISFLOOD grid and cells whose covered fraction exceeds a threshold are assigned the lake/reservoir ID.
 
 The package contains convenient classes for reading/writing:
