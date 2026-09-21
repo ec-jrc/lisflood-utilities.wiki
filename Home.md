@@ -27,6 +27,8 @@ NetCDF, PCRaster and TSS files.
 
 * __[`waterregions`](https://github.com/ec-jrc/lisflood-utilities/wiki/waterregions)__ is a package containing two scripts that allow to create and verify a water regions map, respectively.
 
+* __[`twsmaps`](https://github.com/ec-jrc/lisflood-utilities/wiki/twsmaps)__ creates lakes and reservoirs extent maps in NetCDF format, needed for the output of Total Water Storage (TWS) maps in OS LISFLOOD. Each lake/reservoir polygon is rasterised on the LISFLOOD grid and cells whose covered fraction exceeds a threshold are assigned the lake/reservoir ID.
+
 The package contains convenient classes for reading/writing:
 
 * `PCRasterMap`
