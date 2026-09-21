@@ -12,6 +12,27 @@ NetCDF, PCRaster and TSS files.
 * __[`cutmaps`](https://github.com/ec-jrc/lisflood-utilities/wiki/cutmaps)__ is a tool to cut NetCDF files in order to reduce size. There are several options to define the extent, either as a bounding box or a catchment.
 
 * __[`gridding`](https://github.com/ec-jrc/lisflood-utilities/wiki/gridding)__ is a tool to interpolate meteo variables observations stored in text files containing (lon, lat, value) into grids.
+  - uses by default angular distance weighting (ADW) interpolation with the option to use other interpolation schemes
+  - input file names should use format: \<var\>YYYYMMDDHHMI_YYYYMMDDHHMISS.txt but it can be changed in the configuration files
+  - option to store all interpolated grids in a single NetCDF4 file
+  - option to store each interpolated grid in a GeoTIFF file
+  - output files are compressed
+  - grids are setup in the configuration folder and are defined by a dem.nc file
+  - meteo variables parameters are defined in the same configuration folder
+
+* __[`decumulate`](https://github.com/ec-jrc/lisflood-utilities/wiki/decumulate)__ is a tool that performs the decumulation of daily kiwis files into the respective 4 grids of 6hourly precipitation kiwis files in order to increase the station density or to fill in 6hourly gaps.
+  - While processing the 4 grids of 6hourly precipitation Day1 12:00, 18:00 and Day2 00:00, 06:00 we will use the daily precipitation of the corresponding period meaning Day2 06:00 to decumulate its values where there is missing 6hourly precipitation.
+  - For each daily precipitation observation from one of the providers above, if there is no 6h observation in a radius of 1.5 km, insert the daily value divided by 4 in all 4 6hourly datasets.
+  - If there is one or more 6hourly stations in the radius and the station have less then 4 values, insert the missing values in the corresponding 6hourly dataset by and changing its value using the formula (PR - Sum(PR6)) / (number of missing values), if and only if the resulting value is positive (>=0).
+  - Daily stations that have a real 6h station in the radius (1.5km) that is complete, meaning it has all four 6hourly values. The decumulation is NOT done.
+  - Do NOT decumulate the MARS stations without neighbors that have in the grid, a DWDSynop station with the same WMO Number, because they are actually the same station even though they might not be exactly within the defined radius.
+  - If there are more than one 6h station in the radius, select according to the following rules by order:
+    1. get the one with the highest number of slots
+    2. get the one with the lowest positive difference to the 24h value
+    3. get the one on the top
+
+* __[`download_timeseries`](https://github.com/ec-jrc/lisflood-utilities/wiki/download_timeseries)__ is a tool to download timeseries of meteo variables observations from KIsters API and store them in text files in KIWI format containing the stations metadata and observations to be later used as input to generate meteo grids.
+
 
 * __[`lfcoords`](https://github.com/ec-jrc/lisflood-utilities/wiki/lfcoords)__ is a tool that finds the appropriate coordinates in the LISFLOOD river network for any point (gauging station, dam...).
 
