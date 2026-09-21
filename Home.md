@@ -9,7 +9,11 @@ Here's a list of the tools you can find in the `lisflood-utilities` package.
 * __[`compare`](https://github.com/ec-jrc/lisflood-utilities/wiki/compare)__ is a package containing a set of simple Python classes that helps to compare 
 NetCDF, PCRaster and TSS files.
 
-* __[`cutmaps`](https://github.com/ec-jrc/lisflood-utilities/wiki/cutmaps)__ is a tool to cut NetCDF files in order to reduce size. There are several options to define the extent, either as a bounding box or a catchment.
+* __[`cutmaps`](https://github.com/ec-jrc/lisflood-utilities/wiki/cutmaps)__ is a tool to cut NetCDF files in order to reduce size, using either
+  - a bounding box of coordinates
+  - a bounding box of matrix indices
+  - an existing boolean area mask
+  - a list of stations and a LDD ("local drain direction" in NetCDF format)
 
 * __[`gridding`](https://github.com/ec-jrc/lisflood-utilities/wiki/gridding)__ is a tool to interpolate meteo variables observations stored in text files containing (lon, lat, value) into grids.
   - uses by default angular distance weighting (ADW) interpolation with the option to use other interpolation schemes
